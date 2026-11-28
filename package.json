@@ -9,6 +9,7 @@
     "node": ">=20.11.0"
   },
   "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./packages/*\" exec tsc -p tsconfig.json --watch",
     "build": "pnpm -r --filter \"./packages/*\" build",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,0 +1,29 @@
+{
+  "name": "@openbird/identity-utils",
+  "version": "0.1.0",
+  "description": "Standards-based identity utilities: OIDC + PKCE helpers, JWKS ID token verification, open-redirect sanitization, RFC 6238 TOTP, and AES-256-GCM secret encryption.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "jose": "^6.0.10"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

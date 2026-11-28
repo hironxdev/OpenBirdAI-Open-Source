@@ -1,0 +1,26 @@
+{
+  "name": "@openbird/developer-tools",
+  "version": "0.1.0",
+  "description": "Developer platform utilities: HMAC-SHA256 webhook signing & verification, SSRF-safe URL & DNS validation, API key generation/hashing, and sliding-window rate limiting.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

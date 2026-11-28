@@ -1,0 +1,28 @@
+{
+  "name": "openbird-oss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenBird Open Source — reusable AI development tools, memory infrastructure abstractions, developer utilities, cloud storage adapters, and identity utilities.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --filter \"./packages/*\" --filter \"./examples/*\" typecheck",
+    "lint": "eslint \"packages/*/src/**/*.ts\" \"packages/*/tests/**/*.ts\" \"examples/*/src/**/*.ts\"",
+    "clean": "pnpm -r exec rm -rf dist tsconfig.tsbuildinfo",
+    "verify": "pnpm lint && pnpm build && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "eslint": "^9.19.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.23.0",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,11 @@
+# Source Provenance Record
+
+This document records the exact origin, adaptation scope, removed private dependencies, and security review status for every package in `openbird-oss`.
+
+| Package | Original Workspace(s) | Original Source Locations | Classification | Third-Party Runtime Dependencies | Private Dependencies Removed | Security Review |
+| --- | --- | --- | --- | --- | --- | --- |
+| `@openbird/ai-sdk` | `OpenbirdAI`, `developer.openbird.site` | `lib/ai/errors.ts`, `lib/ai/llm-provider.ts`, `src/sdk/typescript/openbird-client.ts` | Adapted & Refactored | None (uses standard `fetch` & `AbortController`) | Internal model-router, key pools, telemetry DB service, `openfeather` billing | Passed (no keys, no internal URLs) |
+| `@openbird/memory-kit` | `cloud.openbird.site`, `OpenbirdAI` | `src/lib/memory/service.ts`, `lib/memory/v2/types.ts`, `lib/memory/v2/scope-resolver.ts` | Adapted & Independently Implemented (`InMemoryStoreAdapter`) | None (`node:crypto`) | MongoDB `memory_documents`, `privacy_consents`, Memory Engine V2 extraction/fact-resolution | Passed (includes secret-rejection guard) |
+| `@openbird/developer-tools` | `developer.openbird.site` | `lib/platform/webhooks.ts`, `lib/platform/api-keys.ts`, `lib/security/rate-limiter.ts` | Adapted & Hardened | None (`node:crypto`, `node:dns/promises`, `node:net`) | Prisma ORM, `SecurityAlert` DB writes, env-dependent dev key fallbacks | Passed (explicit pepper required, timingSafeEqual, SSRF checks) |
+| `@openbird/cloud-storage` | `OpenbirdAI`, `cloud.openbird.site` | `lib/ask/attachments/upload-policy.ts`, `src/lib/storage/r2-adapter.ts` | Adapted & Refactored | `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner` | Private R2 env fallbacks, MongoDB `cloud_storage_objects` / `library_files` | Passed (magic-byte checks, path traversal sanitization) |
+| `@openbird/identity-utils` | `cloud.openbird.site`, `account.openbird.site` | `src/lib/auth/oidc-client.ts`, `lib/security/safe-redirect.ts`, `lib/security/totp.ts`, `lib/security/crypto.ts` | Adapted & Hardened | `jose` | `oidc-provider` server, MongoDB user/session repos, global env secret lookups | Passed (explicit key params, timingSafeEqual, open-redirect blocks) |

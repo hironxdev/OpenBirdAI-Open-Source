@@ -1,0 +1,13 @@
+{
+  "name": "@openbird-examples/basic-ai-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@openbird/ai-sdk": "workspace:*"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@openbird/memory-kit",
+  "version": "0.1.0",
+  "description": "Structured memory abstractions, scope isolation, profile classification, secret-rejection guards, and pluggable storage adapters.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}
